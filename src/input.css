@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+@import "tailwindcss";
+
+/* THEME VARIABLES */
+@layer theme {
+  :root {
+    --font-quicksand: "Quicksand", sans-serif;
+    --animation-delay-sm: 100ms;
+    --animation-delay-md: 200ms;
+  }
+}
+
+/* KEYFRAMES */
+@keyframes wavey {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.5);
+  }
+}
+
+/* BASE STYLES */
+@layer base {
+  body {
+    font-family: var(--font-quicksand);
+  }
+  h1 { @apply text-6xl font-bold; }
+  h2 { @apply text-5xl font-bold; }
+  h3 { @apply text-4xl font-bold; }
+  h4 { @apply text-3xl font-bold; }
+  h5 { @apply text-2xl font-bold; }
+  h6 { @apply text-xl font-bold; }
+}
+
+/* COMPONENTS */
+@layer components {
+  .menu-item {
+    @apply relative flex h-full items-center p-4 cursor-pointer font-bold
+           text-pink-200 hover:text-zinc-200 hover:bg-white/10
+           transition-colors ease-in-out;
+  }
+}
+
+/* UTILITIES */
+@layer utilities {
+  .animate-wavey {
+    animation: wavey 1s linear infinite;
+  }
+
+  .animation-delay-75 { animation-delay: 75ms; }
+  .animation-delay-150 { animation-delay: 150ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+}
+
+/* CUSTOM VARIANTS */
+@custom-variant group-open {
+  &:is(:where(.group):is(.open, [open], :popover-open, :open) *) {
+    @slot;
+  }
+}
+
+@custom-variant peer-open {
+  &:is(:where(.peer):is(.open, [open], :popover-open, :open) ~ *) {
+    @slot;
+  }
+}
+
+/* DARK MODE */
+@custom-variant dark (&:where(.dark *));
+
+/***********************
+  SCROLLBAR (TAILWIND DIŞI)
+************************/
+::-webkit-scrollbar {
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e5e7eb;
+}
+::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #27272a;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #52525b;
+}
+
+/* CONTAINER OVERRIDE */
+.container {
+  width: 100%;
+}
+@media (width >= 40rem) {
+  .container { max-width: 40rem; }
+}
+@media (width >= 48rem) {
+  .container { max-width: 48rem; }
+}
+@media (width >= 64rem) {
+  .container { max-width: 64rem; }
+}
